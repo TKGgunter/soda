@@ -123,7 +123,7 @@ read_parquet :: proc(filename: string, allocator:= context.allocator) -> (datafr
             }
 
             c_column_name := cq.carquet_schema_column_name(schema, column_index)
-            column_name := strings.clone_from_cstring(c_column_name, allocator)
+            column_name := strings.clone_from_cstring(c_column_name, context.temp_allocator)
 
             cq_physical_type := cq.carquet_schema_column_type(schema, column_index)
             #partial switch cq_physical_type {
